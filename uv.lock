@@ -2334,14 +2334,6 @@ dependencies = [
 ]
 
 [package.optional-dependencies]
-dev = [
-    { name = "build" },
-    { name = "mypy" },
-    { name = "pytest" },
-    { name = "pytest-cov" },
-    { name = "ruff" },
-    { name = "twine" },
-]
 litert = [
     { name = "ai-edge-litert", version = "2.4.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
     { name = "ai-edge-litert", version = "2.5.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
@@ -2352,29 +2344,35 @@ tensorflow = [
 
 [package.dev-dependencies]
 dev = [
+    { name = "build" },
+    { name = "mypy" },
+    { name = "pytest" },
+    { name = "pytest-cov" },
     { name = "python-semantic-release" },
+    { name = "ruff" },
+    { name = "twine" },
     { name = "uv" },
 ]
 
 [package.metadata]
 requires-dist = [
     { name = "ai-edge-litert", marker = "extra == 'litert'" },
-    { name = "build", marker = "extra == 'dev'" },
     { name = "huggingface-hub", specifier = ">=0.20" },
-    { name = "mypy", marker = "extra == 'dev'" },
     { name = "numpy", specifier = ">=1.24" },
-    { name = "pytest", marker = "extra == 'dev'" },
-    { name = "pytest-cov", marker = "extra == 'dev'" },
     { name = "regex", specifier = ">=2024.1" },
-    { name = "ruff", marker = "extra == 'dev'" },
     { name = "tensorflow", marker = "extra == 'tensorflow'" },
-    { name = "twine", marker = "extra == 'dev'" },
 ]
-provides-extras = ["litert", "tensorflow", "dev"]
+provides-extras = ["litert", "tensorflow"]
 
 [package.metadata.requires-dev]
 dev = [
+    { name = "build" },
+    { name = "mypy" },
+    { name = "pytest" },
+    { name = "pytest-cov" },
     { name = "python-semantic-release", specifier = ">=10.6,<11" },
+    { name = "ruff" },
+    { name = "twine" },
     { name = "uv", specifier = "==0.13.17" },
 ]
 
