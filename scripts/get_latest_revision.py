@@ -27,7 +27,8 @@ def get_latest_revision(repo_id: str) -> str:
 
     # Get tags that start with 'v'
     tags = [
-        t.name for t in refs.tags
+        t.name
+        for t in refs.tags
         if t.name.startswith("v")
         and api.file_exists(repo_id, "redact.tflite", revision=t.name)
     ]
