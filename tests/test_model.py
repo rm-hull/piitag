@@ -46,6 +46,26 @@ def test_ml_spans_runs_a_window_and_decodes_bioes() -> None:
     ) == [Span(2, 3, "EMAIL", 1.0)]
 
 
+def test_ml_spans_shifts_chunk_offsets_to_the_full_text() -> None:
+    class RecordingTokenizer(FakeTokenizer):
+        def __init__(self) -> None:
+            self.seen: list[str] = []
+
+        def tokenize(self, text: str) -> list[Token]:
+            self.seen.append(text)
+            return super().tokenize(text)
+
+    tokenizer = RecordingTokenizer()
+    sentence = "a b."
+    text = " ".join([sentence] * 60)
+    spans = ml_spans(text, tokenizer, FakeHead(), {0: "O", 1: "S-GIVEN_NAME"}, 0.5)
+
+    assert len(tokenizer.seen) > 1
+    assert all(len(UTF16Text(chunk)) <= 150 for chunk in tokenizer.seen)
+    assert spans[0].start == 2
+    assert spans[-1].start > 150
+
+
 def test_public_redaction_uses_utf16_ranges_and_restores_placeholders() -> None:
     redactor = Redact(directory="unused")
     redactor._spans = lambda text, minimum_confidence: [  # type: ignore[method-assign]

@@ -514,7 +514,10 @@ hardcoding `"input_ids"`/`"attention_mask"` blind.
 ### 6b. Windowing (`ml_spans` in `Model.swift`, ~lines 55-95)
 This is the trickiest piece of glue in the whole port — port it carefully,
 function by function:
-1. Tokenize the (deterministic-masked) input text; get per-token UTF-16
+1. Following upstream SDK 4.0.0 (rather than the original SDK 3.2.0 plan),
+   split the (deterministic-masked) input into whole-sentence chunks of at
+   most 150 UTF-16 code units, carrying one sentence into the next chunk.
+   Tokenize each chunk independently, then get per-token UTF-16
    offset spans by scanning each token's surface (minus the `▁` metaspace
    marker) forward from a cursor through the source text —
    `reconstructOffsets` in `Model.swift`, lines 128-145. Port this exactly;

@@ -11,6 +11,7 @@ from typing import Protocol
 import numpy as np
 
 from ._assets import Assets, resolve_assets
+from ._chunking import chunk_ranges
 from ._deterministic import OWNED
 from ._deterministic import detect as deterministic_detect
 from ._head import Head
@@ -105,27 +106,26 @@ def _run_window(
     return tags, offsets, [float(score) for score in scores]
 
 
-def ml_spans(
+def _score_chunk(
     text: str,
+    base: int,
     tokenizer: _Tokenizer,
     head: _Head,
     id2label: Mapping[int, str],
-    min_score: float,
-) -> list[Span]:
-    """Infer and post-process spans over overlapping 256-token windows."""
-    view = UTF16Text(text)
+    low: float,
+    best: dict[tuple[int, int, str], int],
+    scored: list[tuple[Span, float]],
+) -> None:
+    """Score one chunk, adding spans at ``base`` (its UTF-16 offset)."""
     tokens = tokenizer.tokenize(text)
-    offsets = reconstruct_offsets(view, tokens)
-    low = min(LOW_SCORE, min_score)
-    best: dict[tuple[int, int, str], int] = {}
-    scored: list[tuple[Span, float]] = []
+    offsets = reconstruct_offsets(UTF16Text(text), tokens)
     index = 0
     while tokens:
         end = min(index + MAX_CONTENT, len(tokens))
-        chunk = tokens[index:end]
+        window = tokens[index:end]
         tags, tag_offsets, probabilities = _run_window(
             head,
-            [token.id for token in chunk],
+            [token.id for token in window],
             offsets[index:end],
             tokenizer.bos_id,
             tokenizer.eos_id,
@@ -147,16 +147,43 @@ def ml_spans(
                 ),
                 default=0.0,
             )
-            key = (span.start, span.end, span.label)
+            # Shift only after scoring: tag_offsets are chunk-relative.
+            shifted = Span(base + span.start, base + span.end, span.label, span.score)
+            key = (shifted.start, shifted.end, shifted.label)
             previous = best.get(key)
             if previous is None:
                 best[key] = len(scored)
-                scored.append((span, score))
+                scored.append((shifted, score))
             elif score > scored[previous][1]:
                 scored[previous] = (scored[previous][0], score)
         if end == len(tokens):
             break
         index += STEP
+
+
+def ml_spans(
+    text: str,
+    tokenizer: _Tokenizer,
+    head: _Head,
+    id2label: Mapping[int, str],
+    min_score: float,
+) -> list[Span]:
+    """Infer and post-process spans over sentence-packed chunks."""
+    view = UTF16Text(text)
+    low = min(LOW_SCORE, min_score)
+    best: dict[tuple[int, int, str], int] = {}
+    scored: list[tuple[Span, float]] = []
+    for start, end in chunk_ranges(view):
+        _score_chunk(
+            view.slice(start, end),
+            start,
+            tokenizer,
+            head,
+            id2label,
+            low,
+            best,
+            scored,
+        )
 
     kept = hysteresis(view, scored, min_score)
     kept = merge_priority(kept)
