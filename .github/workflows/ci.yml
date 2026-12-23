@@ -44,7 +44,7 @@ jobs:
         run: uv python install ${{ matrix.python-version }}
 
       - name: Install dependencies
-        run: uv sync --python ${{ matrix.python-version }} --extra dev --extra litert
+        run: uv sync --python ${{ matrix.python-version }} --group dev --extra litert
 
       - name: Restore model assets
         id: model-cache
@@ -99,7 +99,7 @@ jobs:
         run: uv python install 3.14
 
       - name: Install dependencies
-        run: uv sync --python 3.14 --extra dev --extra litert
+        run: uv sync --python 3.14 --group dev --extra litert
 
       - name: Restore model assets
         id: model-cache
