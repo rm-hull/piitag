@@ -4,6 +4,62 @@ All notable changes to this project are documented here.
 
 <!-- version list -->
 
+## v0.1.4 (2026-12-23)
+
+### Bug Fixes
+
+- Filter valid model revisions by TFLite asset existence
+  ([`6c35679`](https://github.com/rm-hull/piitag/commit/6c35679da6a134db807e5b105343d104cd3a8a16))
+
+### Build System
+
+- **deps**: Bump astral-sh/setup-uv from 10.3.3 to 10.4.0
+  ([#22](https://github.com/rm-hull/piitag/pull/22),
+  [`84ecee2`](https://github.com/rm-hull/piitag/commit/84ecee24fd0989bbfd334d8889aff8a54b59c4da))
+
+- **deps**: Bump astral-sh/setup-uv from 10.4.0 to 10.4.2
+  ([#25](https://github.com/rm-hull/piitag/pull/25),
+  [`c885680`](https://github.com/rm-hull/piitag/commit/c88568043581435190538a63ebc09e2a58e39918))
+
+- **deps**: Bump GitHub Actions workflow versions
+  ([`20769bb`](https://github.com/rm-hull/piitag/commit/20769bba80e18996ca9dad2391c8ced7a8adf1a2))
+
+- **deps**: Bump peter-evans/create-pull-request from 8.1.3 to 8.1.4
+  ([#28](https://github.com/rm-hull/piitag/pull/28),
+  [`6da137d`](https://github.com/rm-hull/piitag/commit/6da137dc94a10b9faee3e2cc78224e498637b15b))
+
+- **deps-dev**: Bump uv from 0.13.10 to 0.13.12 ([#26](https://github.com/rm-hull/piitag/pull/26),
+  [`98edb94`](https://github.com/rm-hull/piitag/commit/98edb94ce5b462856ea273bb2ac70b02a87deb33))
+
+- **deps-dev**: Bump uv from 0.13.12 to 0.13.13 ([#27](https://github.com/rm-hull/piitag/pull/27),
+  [`e51354a`](https://github.com/rm-hull/piitag/commit/e51354aa6bebd692821c370295356a8739ffff2c))
+
+- **deps-dev**: Bump uv from 0.13.13 to 0.13.17 ([#29](https://github.com/rm-hull/piitag/pull/29),
+  [`7daaa23`](https://github.com/rm-hull/piitag/commit/7daaa2305f5626bb552e029a85371749f831452c))
+
+- **deps-dev**: Bump uv from 0.13.6 to 0.13.7 ([#21](https://github.com/rm-hull/piitag/pull/21),
+  [`97251c5`](https://github.com/rm-hull/piitag/commit/97251c5266dc12ea44834cae577804e874e722d1))
+
+- **deps-dev**: Bump uv from 0.13.7 to 0.13.9 ([#23](https://github.com/rm-hull/piitag/pull/23),
+  [`9561774`](https://github.com/rm-hull/piitag/commit/9561774f63bb6cb2de53a60268480886f26a3167))
+
+- **deps-dev**: Bump uv from 0.13.9 to 0.13.10 ([#24](https://github.com/rm-hull/piitag/pull/24),
+  [`2a98955`](https://github.com/rm-hull/piitag/commit/2a98955e47f967266dc92e042abf3c8653764d57))
+
+### Chores
+
+- Migrate dev dependencies to uv dependency groups
+  ([`192ca0f`](https://github.com/rm-hull/piitag/commit/192ca0fb4d245ea8981d36ba474eca507aed1e83))
+
+- Update CI workflow to use uv dependency groups
+  ([`48f6b7d`](https://github.com/rm-hull/piitag/commit/48f6b7df45766fab0fd66d4eda86665dc0c08a0e))
+
+### Code Style
+
+- Format tag filtering list comprehension
+  ([`5554892`](https://github.com/rm-hull/piitag/commit/5554892c042aff019183be50767e067b5849fb10))
+
+
 ## v0.1.3 (2026-11-02)
 
 ### Bug Fixes
