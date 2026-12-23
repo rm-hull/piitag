@@ -4,6 +4,14 @@ All notable changes to this project are documented here.
 
 <!-- version list -->
 
+## v0.1.5 (2026-12-23)
+
+### Bug Fixes
+
+- Run long text through the model in sentence chunks
+  ([`f28eb11`](https://github.com/rm-hull/piitag/commit/f28eb1120d444f3970107cf506f8443c5551fb8c))
+
+
 ## v0.1.4 (2026-12-23)
 
 ### Bug Fixes
