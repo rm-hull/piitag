@@ -40,13 +40,13 @@ dev = [
     "python-semantic-release>=10.6,<11",
     "ruff",
     "twine",
-    "uv==0.13.17",
+    "uv==0.14.0",
 ]
 
 [tool.semantic_release]
 allow_zero_version = true
 build_command = """
-python -m pip install "uv==0.13.17"
+python -m pip install "uv==0.14.0"
 uv lock --upgrade-package "$PACKAGE_NAME"
 git add uv.lock
 uv build
